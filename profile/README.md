@@ -61,7 +61,7 @@
     <a href="https://github.com/vulpi-apps/conformance"><strong>conformance</strong></a> ·
     <a href="https://github.com/vulpi-apps/vulpi/tree/main/docs/adr"><strong>Architecture</strong></a> ·
     <a href="../ENGINEERING_STANDARDS.md"><strong>Standards</strong></a> ·
-    <a href="../OWNERSHIP_MATRIX.md"><strong>Ownership</strong></a>
+    <a href="../CONTRIBUTING.md"><strong>Contributing</strong></a>
   </p>
 </div>
 
@@ -82,7 +82,7 @@
       <h3><a href="https://github.com/vulpi-apps/vulpi">vulpi-apps/vulpi</a></h3>
       <p><strong>Core V Framework &amp; Native CLI</strong> (<code>v0.13.0</code>)</p>
       <p align="left">
-        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2), core non-reserved <code>plugins</code>, Ed25519 <code>updater</code> verification, cross-OS <code>bundler</code> (incl. Linux <code>.deb</code>), and the <code>vulpi</code> CLI.
+        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2), core <code>plugins</code>, Ed25519 <code>updater</code> verification, cross-OS <code>bundler</code> (incl. Linux <code>.deb</code>), and the <code>vulpi</code> CLI.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md">Status</a> ·
@@ -136,7 +136,7 @@
       <h3><a href="https://github.com/vulpi-apps/conformance">vulpi-apps/conformance</a></h3>
       <p><strong>Cross-Repo Gates &amp; Competitive Matrix</strong> (<code>active</code>)</p>
       <p align="left">
-        Machine-readable competitive feature matrix (<code>competitive-matrix.json</code> + JSON Schema), automated standards checker (<code>check_repo_standards.py</code>), single-source version alignment checks, and automated verification of <code>@medvednikov</code>'s 14 reserved native capabilities.
+        Machine-readable competitive feature matrix (<code>competitive-matrix.json</code> + JSON Schema), automated standards checker (<code>check_repo_standards.py</code>), single-source version alignment checks, and cross-repository architectural gates.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/conformance/blob/main/README.md">README</a> ·
@@ -171,12 +171,12 @@
       <h3><a href="https://github.com/vulpi-apps/.github">vulpi-apps/.github</a></h3>
       <p><strong>Governance, Standards &amp; Brand</strong> (<code>active</code>)</p>
       <p align="left">
-        Organization profile, Veasel-in-fox-costume vector brand suite, engineering standards (<code>ENGINEERING_STANDARDS.md</code>), ownership boundaries (<code>OWNERSHIP_MATRIX.md</code>), DangerJS policy, and MegaLinter defaults.
+        Organization profile, Veasel-in-fox-costume vector brand suite, engineering standards (<code>ENGINEERING_STANDARDS.md</code>), contributing guidelines, DangerJS policy, and MegaLinter defaults.
       </p>
       <p>
         <a href="../ENGINEERING_STANDARDS.md">Standards</a> ·
-        <a href="../OWNERSHIP_MATRIX.md">Ownership</a> ·
-        <a href="../TAKEOVER_AUDIT.md">Audit</a>
+        <a href="../GOVERNANCE.md">Governance</a> ·
+        <a href="../CONTRIBUTING.md">Contributing</a>
       </p>
     </td>
   </tr>
@@ -222,23 +222,10 @@ Vulpi is **pre-release (`v0.13.0`)** and **not yet production-validated**. Verif
 
 ---
 
-## Ownership & Reserved Native Capabilities (`@medvednikov`)
-
-Per [`OWNERSHIP_MATRIX.md`](../OWNERSHIP_MATRIX.md), [`@medvednikov`](https://github.com/medvednikov) (Alexander Medvednikov) holds exclusive ownership over extending the native API for **14 reserved native capabilities** and two active draft PRs in `vulpi-apps/vulpi`:
-
-- **Draft PR `vulpi-apps/vulpi#6`** (`feat/linux-system-tray`) — cross-platform system tray
-- **Draft PR `vulpi-apps/vulpi#8`** (`feat/native-menus-desktop`) — native application bar & context menus
-
-**All 14 `@medvednikov`-reserved native capabilities:** `native-system-tray` (`vulpi#6`), `native-menus` (`vulpi#8`), `native-dialogs`, `native-clipboard`, `native-notifications`, `native-global-shortcuts`, `native-shell-sidecars`, `native-sql-sqlite`, `native-secure-storage`, `native-deep-links`, `native-autostart`, `native-single-instance`, `native-window-state`, and `native-drag-and-drop`.
-
-Core maintainers (`@ulises-jeremias` & contributors) maintain the shared seams (`platform.Capability`, `capabilities.PermissionSet`, `ipc.Router`, `webview` sub-interfaces, `bundler`, `updater`, CLI, JS SDK, non-reserved plugins, conformance, examples, benchmarks, website, and `.github`) with **strict non-interference** around `#6`, `#8`, and all 14 reserved capabilities.
-
----
-
 ## Governance, Standards & Contributing
 
-- **Standards & Policy:** [Engineering Standards](../ENGINEERING_STANDARDS.md) · [Ownership Matrix](../OWNERSHIP_MATRIX.md) · [Takeover Audit](../TAKEOVER_AUDIT.md)
-- **Community & Security:** [Governance](../GOVERNANCE.md) · [Contributing](../CONTRIBUTING.md) · [Security Policy](../SECURITY.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support](../SUPPORT.md)
+- **Standards & Governance:** [Engineering Standards](../ENGINEERING_STANDARDS.md) · [Governance](../GOVERNANCE.md) · [Contributing](../CONTRIBUTING.md)
+- **Community & Security:** [Security Policy](../SECURITY.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support](../SUPPORT.md)
 
 ---
 
