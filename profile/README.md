@@ -21,13 +21,22 @@
     <a href="https://github.com/vulpi-apps/js/actions/workflows/ci.yml">
       <img src="https://github.com/vulpi-apps/js/actions/workflows/ci.yml/badge.svg?branch=main" alt="js CI">
     </a>
+    <a href="https://github.com/vulpi-apps/action/actions/workflows/ci.yml">
+      <img src="https://github.com/vulpi-apps/action/actions/workflows/ci.yml/badge.svg?branch=main" alt="action CI">
+    </a>
+    <a href="https://github.com/vulpi-apps/homebrew-tap/actions/workflows/ci.yml">
+      <img src="https://github.com/vulpi-apps/homebrew-tap/actions/workflows/ci.yml/badge.svg?branch=main" alt="homebrew-tap CI">
+    </a>
+    <a href="https://github.com/vulpi-apps/aur-package/actions/workflows/ci.yml">
+      <img src="https://github.com/vulpi-apps/aur-package/actions/workflows/ci.yml/badge.svg?branch=main" alt="aur-package CI">
+    </a>
+    <br>
     <a href="https://github.com/vulpi-apps/examples/actions/workflows/ci.yml">
       <img src="https://github.com/vulpi-apps/examples/actions/workflows/ci.yml/badge.svg?branch=main" alt="examples CI">
     </a>
     <a href="https://github.com/vulpi-apps/benchmarks/actions/workflows/ci.yml">
       <img src="https://github.com/vulpi-apps/benchmarks/actions/workflows/ci.yml/badge.svg?branch=main" alt="benchmarks CI">
     </a>
-    <br>
     <a href="https://github.com/vulpi-apps/conformance/actions/workflows/ci.yml">
       <img src="https://github.com/vulpi-apps/conformance/actions/workflows/ci.yml/badge.svg?branch=main" alt="conformance CI">
     </a>
@@ -56,6 +65,9 @@
     <a href="https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md"><strong>Docs &amp; Status</strong></a> ·
     <a href="https://github.com/vulpi-apps/vulpi"><strong>vulpi</strong></a> ·
     <a href="https://github.com/vulpi-apps/js"><strong>js</strong></a> ·
+    <a href="https://github.com/vulpi-apps/action"><strong>action</strong></a> ·
+    <a href="https://github.com/vulpi-apps/homebrew-tap"><strong>homebrew-tap</strong></a> ·
+    <a href="https://github.com/vulpi-apps/aur-package"><strong>aur-package</strong></a> ·
     <a href="https://github.com/vulpi-apps/examples"><strong>examples</strong></a> ·
     <a href="https://github.com/vulpi-apps/benchmarks"><strong>benchmarks</strong></a> ·
     <a href="https://github.com/vulpi-apps/conformance"><strong>conformance</strong></a> ·
@@ -67,9 +79,19 @@
 
 ---
 
-## Ecosystem Repositories
+## Core Capabilities
 
-**Vulpi** (`vulpi-apps`) is a pre-release cross-platform application framework written in [V](https://vlang.io) (`0.5.3+`). Instead of bundling a heavyweight Chromium runtime, Vulpi pairs a native V host, deny-by-default capability gating, and typed IPC with each operating system's built-in webview.
+**Vulpi** (`vulpi-apps`) is a pre-release cross-platform desktop application framework written in [V](https://vlang.io) (`0.5.3+`). Instead of bundling a heavyweight Chromium runtime, Vulpi pairs a native V host, deny-by-default capability gating, and typed IPC with each operating system's built-in webview:
+
+- **Native Desktop Capabilities:** Cross-platform system tray, native application & context menus, file/folder/message dialogs, clipboard, desktop notifications, global shortcuts, allowlisted shell & sidecar execution, SQLite database plugin, OS keychain secure storage, custom URL scheme deep links, user-controlled autostart, single-instance guard, persistent window state, and native file drag-and-drop.
+- **12 Official Plugins + Plugin SDK:** Dependency-ordered `PluginHost`, capability-scoped `PluginContext`, and `PluginTestHarness` powering `fs`, `storage`, `http`, `log`, `osinfo`, `i18n`, `localhost`, `oauth`, `power`, `connectivity`, `printing`, and `process_info`.
+- **Full `vulpi` CLI:** `doctor`, `info`, `capabilities`, `version`, `init`, `build`, `dev` (HMR + `--devtools`), `run`, `test`, `check`, `lint`, `bundle`, `package`, `inspect`, `plugin`, `permissions`, `update`, `migrate`, `benchmark`, `clean`, `codegen`, and shell `completion` (`bash`, `zsh`, `fish`, `pwsh`).
+- **Cross-OS Bundler & Ed25519 Signed Updater:** Builds Linux (`.desktop`, `.deb`, AppImage, RPM, `.tar.gz`), macOS (`.app`, `.dmg`, `.pkg` with codesign/notarytool hooks), and Windows (flat bundle, NSIS, WiX MSI with `PerMonitorV2` DPI & `signtool` hooks) artifacts with `SHA256SUMS` and CycloneDX/SPDX SBOMs, paired with RFC 8032 Ed25519 update verification, SemVer 2.0.0 ordering, streaming SHA-256 downloads, atomic swaps, and crash-recovery rollback.
+- **TypeScript & Frontend Tooling (`@vulpi-apps/*`):** Zero-postinstall npm CLI launcher (`@vulpi-apps/cli`), `@vulpi-apps/api`, `@vulpi-apps/sdk`, `@vulpi-apps/vite-plugin`, `@vulpi-apps/test`, `@vulpi-apps/plugin-sdk`, `@vulpi-apps/automation`, and official `@vulpi-apps/plugin-*` packages.
+
+---
+
+## Ecosystem Repositories
 
 <table>
   <tr>
@@ -82,7 +104,7 @@
       <h3><a href="https://github.com/vulpi-apps/vulpi">vulpi-apps/vulpi</a></h3>
       <p><strong>Core V Framework &amp; Native CLI</strong> (<code>v0.13.0</code>)</p>
       <p align="left">
-        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2), core <code>plugins</code>, Ed25519 <code>updater</code> verification, cross-OS <code>bundler</code> (incl. Linux <code>.deb</code>), and the <code>vulpi</code> CLI.
+        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2), native desktop integrations, 12 non-reserved plugins + Plugin SDK, Ed25519 <code>updater</code>, cross-OS <code>bundler</code>, and the full <code>vulpi</code> CLI.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md">Status</a> ·
@@ -97,9 +119,9 @@
         </a>
       </p>
       <h3><a href="https://github.com/vulpi-apps/js">vulpi-apps/js</a></h3>
-      <p><strong>TypeScript SDK &amp; Bridge Tooling</strong> (<code>pre-release</code>)</p>
+      <p><strong>TypeScript SDK, CLI Wrapper &amp; Tooling</strong> (<code>npm workspaces</code>)</p>
       <p align="left">
-        Zero-dependency ESM TypeScript SDK (<code>@vulpi-apps/sdk</code>) providing typed <code>invoke</code>, <code>listen</code>, <code>emit</code>, streaming <code>Channel</code> / <code>createChannel</code>, fail-closed <code>VulpiError</code> handling, tree-shakeable plugin clients (<code>fs</code>, <code>log</code>, <code>os</code>, <code>storage</code>, <code>i18n</code>, <code>http</code>), and <code>createMockBridge()</code>. Not yet published to npm.
+        Monorepo for <code>@vulpi-apps/api</code>, <code>@vulpi-apps/sdk</code>, zero-postinstall <code>@vulpi-apps/cli</code> (+ platform packages), <code>@vulpi-apps/vite-plugin</code>, <code>@vulpi-apps/test</code>, <code>@vulpi-apps/plugin-sdk</code>, <code>@vulpi-apps/automation</code>, and official <code>@vulpi-apps/plugin-*</code> clients. Verified across <code>npm</code>/<code>pnpm</code>/<code>yarn</code>/<code>bun</code>; not yet published to npm.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/js/blob/main/README.md">README</a> ·
@@ -108,6 +130,41 @@
     </td>
   </tr>
   <tr>
+    <td align="center" width="50%" valign="top">
+      <h3><a href="https://github.com/vulpi-apps/action">vulpi-apps/action</a></h3>
+      <p><strong>Official GitHub Action</strong> (<code>active</code>)</p>
+      <p align="left">
+        Composite GitHub Action to install and SHA-256-verify the <code>vulpi</code> CLI (with automatic source build fallback), run frontend builds, execute <code>vulpi check</code> / <code>build</code> / <code>bundle</code> across Linux, macOS, and Windows, generate <code>SHA256SUMS</code>, and emit Ed25519-signed updater manifests.
+      </p>
+      <p>
+        <a href="https://github.com/vulpi-apps/action/blob/main/README.md">README</a> ·
+        <a href="https://github.com/vulpi-apps/action/actions/workflows/ci.yml">CI</a>
+      </p>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <h3><a href="https://github.com/vulpi-apps/homebrew-tap">vulpi-apps/homebrew-tap</a></h3>
+      <p><strong>Official Homebrew Tap</strong> (<code>active</code>)</p>
+      <p align="left">
+        Official Homebrew formula tap (<code>brew tap vulpi-apps/tap &amp;&amp; brew install vulpi</code>) with automated release-dispatch formula updates and Linux/macOS CI bottle verification.
+      </p>
+      <p>
+        <a href="https://github.com/vulpi-apps/homebrew-tap/blob/main/README.md">README</a> ·
+        <a href="https://github.com/vulpi-apps/homebrew-tap/actions/workflows/ci.yml">CI</a>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <h3><a href="https://github.com/vulpi-apps/aur-package">vulpi-apps/aur-package</a></h3>
+      <p><strong>Arch Linux AUR Packages</strong> (<code>active</code>)</p>
+      <p align="left">
+        Official Arch Linux AUR <code>PKGBUILD</code> definitions and CI mirror for <code>vulpi</code> (source build) and <code>vulpi-bin</code> (prebuilt release tarball) with container-tested <code>makepkg</code> verification and release sync automation.
+      </p>
+      <p>
+        <a href="https://github.com/vulpi-apps/aur-package/blob/main/README.md">README</a> ·
+        <a href="https://github.com/vulpi-apps/aur-package/actions/workflows/ci.yml">CI</a>
+      </p>
+    </td>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/examples">vulpi-apps/examples</a></h3>
       <p><strong>Reference Applications</strong> (<code>level 4 · headless</code>)</p>
@@ -119,6 +176,8 @@
         <a href="https://github.com/vulpi-apps/examples/actions/workflows/ci.yml">CI</a>
       </p>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/benchmarks">vulpi-apps/benchmarks</a></h3>
       <p><strong>Reproducible Benchmarks</strong> (<code>level 4 · headless</code>)</p>
@@ -130,8 +189,6 @@
         <a href="https://github.com/vulpi-apps/benchmarks/actions/workflows/ci.yml">CI</a>
       </p>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/conformance">vulpi-apps/conformance</a></h3>
       <p><strong>Cross-Repo Gates &amp; Competitive Matrix</strong> (<code>active</code>)</p>
@@ -143,6 +200,8 @@
         <a href="https://github.com/vulpi-apps/conformance/actions/workflows/ci.yml">CI</a>
       </p>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/website">vulpi-apps/website</a></h3>
       <p><strong>Website &amp; Bilingual Documentation Source</strong> (<code>live</code>)</p>
@@ -154,8 +213,6 @@
         <a href="https://github.com/vulpi-apps/website/actions/workflows/pages.yml">Pages CI</a>
       </p>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/vulpi-apps.github.io">vulpi-apps/vulpi-apps.github.io</a></h3>
       <p><strong>GitHub Pages Apex Portal</strong> (<code>live</code>)</p>
@@ -167,7 +224,9 @@
         <a href="https://github.com/vulpi-apps/vulpi-apps.github.io/actions/workflows/pages.yml">Pages CI</a>
       </p>
     </td>
-    <td align="center" width="50%" valign="top">
+  </tr>
+  <tr>
+    <td align="center" colspan="2" valign="top">
       <h3><a href="https://github.com/vulpi-apps/.github">vulpi-apps/.github</a></h3>
       <p><strong>Governance, Standards &amp; Brand</strong> (<code>active</code>)</p>
       <p align="left">
@@ -184,8 +243,8 @@
     <td align="center" colspan="2" valign="top">
       <h3>Official Project Scaffolding Integrations</h3>
       <p align="left">
-        <strong><a href="https://github.com/Create-Vlang-App/cva-templates">Create-Vlang-App (<code>cva-templates</code>)</a></strong> — Ships the official <code>templates/vulpi</code> starter (Level 5, wired to real <code>vulpi.runtime</code> + headless <code>MockBackend</code> tests).<br>
-        <strong><a href="https://github.com/Create-Node-App/cna-templates">Create-Node-App (<code>cna-templates</code>)</a></strong> — Planned frontend/Node scaffolding target alongside the forthcoming <code>@vulpi-apps/cli</code> &amp; <code>@vulpi-apps/api</code> workspace release (not yet landed in <code>cna-templates</code>).
+        <strong><a href="https://github.com/Create-Vlang-App/cva-templates">Create-Vlang-App (<code>cva-templates</code>)</a></strong> — Ships the official <code>templates/vulpi</code> desktop starter (wired to <code>vulpi.runtime</code>, native <code>vulpi.webview</code>, typed IPC, and headless <code>MockBackend</code> tests, with composable addons and multi-OS CI upgrade in progress).<br>
+        <strong><a href="https://github.com/Create-Node-App/cna-templates">Create-Node-App (<code>cna-templates</code>)</a></strong> — Official Node/frontend <code>vulpi-desktop</code> starter template and composable extension powered by <code>@vulpi-apps/api</code>, <code>@vulpi-apps/cli</code>, and <code>@vulpi-apps/vite-plugin</code> (upstream integration in review).
       </p>
     </td>
   </tr>
@@ -196,11 +255,15 @@
 ```text
 vulpi-apps/.github (governance, standards, Danger, brand assets)
    └──► vulpi-apps/vulpi (core V framework + native vulpi CLI)
-           ├──► vulpi-apps/js (@vulpi-apps/* TypeScript SDK)
+           ├──► vulpi-apps/js (@vulpi-apps/* TypeScript SDK, CLI wrapper & plugins)
+           ├──► vulpi-apps/action (official GitHub Action)
+           ├──► vulpi-apps/homebrew-tap (Homebrew formula distribution)
+           ├──► vulpi-apps/aur-package (Arch Linux AUR packages)
            ├──► vulpi-apps/conformance (matrix, standards, cross-repo gates)
            ├──► vulpi-apps/examples (headless reference apps)
            ├──► vulpi-apps/benchmarks (reproducible startup/RSS/IPC harnesses)
-           └──► Create-Vlang-App/cva-templates (templates/vulpi)
+           ├──► Create-Vlang-App/cva-templates (templates/vulpi)
+           └──► Create-Node-App/cna-templates (vulpi-desktop template & extension)
 vulpi-apps/website ──► vulpi-apps/vulpi-apps.github.io (https://vulpi-apps.github.io/)
 ```
 
@@ -214,11 +277,14 @@ Vulpi is **pre-release (`v0.13.0`)** and **not yet production-validated**. Verif
 |---|---:|---|
 | Core `capabilities`, `ipc`, `platform`, `window`, `runtime` | **4** (Unit tested) | `v test` per module via `bin/test` |
 | Linux WebKitGTK 4.1 / macOS WKWebView / Windows WebView2 | **6** (Platform verified) | CI build + unit tests + live bridge dispatch probes (`os.info` allowed, `fs.read` denied) |
-| `vulpi` Module layout & `Create-Vlang-App` template | **5** (Integration tested) | Root `v.mod` installable via `v install --git`; `cva-templates` scaffold matrix passes |
-| `plugins` / `bundler` (incl. `.deb`) / Ed25519 `updater` / `vulpi` CLI | **4** (Unit tested) | Unit-tested paths & RFC 8032 vectors; `.deb` install/uninstall & external signing custody unverified |
-| `vulpi-apps/js` (`@vulpi-apps/sdk`) | **4** (Unit tested) | `tsc` + `node --test` green; unpublished on npm |
+| Native Desktop Capabilities (tray, menus, dialogs, clipboard, notifications, shortcuts, sidecars, SQLite, secure storage, deep links, autostart, single instance, window state, drag-and-drop) | **3–4** (Implemented / Unit tested) | Cross-platform Linux/macOS/Windows backends compiled & unit-tested in CI; live GUI verification pending |
+| 12 Non-Reserved Plugins + `PluginHost` SDK | **4** (Unit tested) | `fs`, `storage`, `http`, `log`, `osinfo`, `i18n`, `localhost`, `oauth`, `power`, `connectivity`, `printing`, `process_info` + `PluginTestHarness` |
+| Full `vulpi` CLI, Cross-OS `bundler` & Ed25519 `updater` | **4–5** (Unit / `.deb` CI tested) | Full CLI (`build`, `dev`, `bundle`, `package`, `codegen`, `completion`, etc.); `.deb` `dpkg -i` -> Xvfb -> `dpkg -r` CI smoke; RFC 8032 vectors |
+| `vulpi` Module Layout & Scaffolding (`Create-Vlang-App` / `Create-Node-App`) | **5** (Integration tested) | Root `v.mod` installable via `v install --git`; `cva-templates` passes; `cna-templates` integration in review |
+| `vulpi-apps/js` (`@vulpi-apps/*` npm workspaces) | **4** (Unit tested) | `tsc` + `node --test` + tarball install verification across `npm`/`pnpm`/`yarn`/`bun` green; unpublished on npm |
+| CI & Distribution (`action`, `homebrew-tap`, `aur-package`) | **4** (CI verified) | Composite GitHub Action, Homebrew formula CI, and Arch `makepkg` container CI green |
 | `examples` & `benchmarks` | **4** (Unit tested, headless) | Headless mock/in-process runs only; live GUI examples & webview RTT not yet measured |
-| Mobile (`Android` / `iOS`, ADR 0009) | **2** (Designed) | Design ADR only; no mobile backend code or device builds |
+| Mobile (`Android` / `iOS`, ADR 0009) & Optional CEF (`ADR 0002`) | **2** (Designed / Scaffolded) | Transport contracts, C-codegen / `_d_cef.v` scaffolding only; no device builds or bundled Chromium |
 
 ---
 
