@@ -190,7 +190,9 @@ test('warns on oversized PRs and V edits missing *_test.v', () => {
 });
 
 test('resolves org repo configs and exempts bots', () => {
-	assert.equal(resolveDangerConfig('vulpi-apps/.github').repoName, 'vulpi-apps/.github');
+	const dotGithub = resolveDangerConfig('vulpi-apps/.github');
+	assert.equal(dotGithub.repoName, 'vulpi-apps/.github');
+	assert.ok(dotGithub.knownTopLevelDirs.includes('assets'));
 	assert.equal(resolveDangerConfig('vulpi-apps/conformance').repoName, 'vulpi-apps/conformance');
 	assert.equal(resolveDangerConfig('unknown/repo').repoName, 'vulpi-apps/vulpi');
 	assert.equal(isExemptBot({ user: { login: 'dependabot[bot]', type: 'Bot' } }), true);
