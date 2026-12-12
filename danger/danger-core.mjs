@@ -25,7 +25,7 @@ export const VULPI_DANGER_CONFIG = {
 
 export const DOT_GITHUB_DANGER_CONFIG = {
 	repoName: 'vulpi-apps/.github',
-	knownTopLevelDirs: ['.github', 'ISSUE_TEMPLATE', 'danger', 'profile'],
+	knownTopLevelDirs: ['.github', 'ISSUE_TEMPLATE', 'assets', 'danger', 'profile'],
 	allowedSubmoduleVmods: [],
 };
 
