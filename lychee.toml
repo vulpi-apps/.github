@@ -1,0 +1,16 @@
+# Link checking rules for vulpi-apps/.github documentation.
+exclude = [
+  # Pending M0/M5 apex GitHub Pages repository & deployment.
+  '^https://vulpi-apps\.github\.io/?$',
+  '^https://github\.com/vulpi-apps/vulpi-apps\.github\.io(?:/.*)?$',
+  # Files introduced by the M0 standards PR before merge to main.
+  '^https://github\.com/vulpi-apps/\.github/blob/main/(?:ENGINEERING_STANDARDS|OWNERSHIP_MATRIX|TAKEOVER_AUDIT)\.md$',
+]
+
+timeout = 30
+max_retries = 5
+retry_wait_time = 10
+
+[hosts."github.com"]
+concurrency = 1
+request_interval = "1s"

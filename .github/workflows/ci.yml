@@ -1,0 +1,42 @@
+name: Standards CI
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  danger-tests:
+    name: Danger Unit & Lockfile Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: danger/package-lock.json
+
+      - name: Install Danger dependencies cleanly
+        run: npm ci --ignore-scripts --prefix danger
+
+      - name: Verify JS syntax and unit tests
+        run: |
+          node --check danger/dangerfile.js danger/danger-core.mjs danger/dangerfile.test.mjs
+          node --test danger/dangerfile.test.mjs
