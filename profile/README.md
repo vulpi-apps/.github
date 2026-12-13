@@ -55,8 +55,8 @@
     <img src="https://img.shields.io/badge/Linux-WebKitGTK%204.1-F97316?style=flat" alt="Linux WebKitGTK 4.1">
     <img src="https://img.shields.io/badge/macOS-WKWebView-3B5373?style=flat" alt="macOS WKWebView">
     <img src="https://img.shields.io/badge/Windows-WebView2-0EA5E9?style=flat" alt="Windows WebView2">
-    <a href="https://github.com/vulpi-apps/vulpi/releases/tag/v0.15.0">
-      <img src="https://img.shields.io/badge/Release-v0.15.0%20(Pre--Release)-EA580C?style=flat" alt="Release v0.15.0">
+    <a href="https://github.com/vulpi-apps/vulpi/releases/tag/v0.16.0">
+      <img src="https://img.shields.io/badge/Release-v0.16.0%20(Pre--Release)-EA580C?style=flat" alt="Release v0.16.0">
     </a>
     <img src="https://img.shields.io/badge/License-MIT-34D399?style=flat" alt="MIT License">
   </p>
@@ -79,15 +79,15 @@
 
 ---
 
-## Core Capabilities (`v0.15.0`)
+## Core Capabilities (`v0.16.0`)
 
 **Vulpi** (`vulpi-apps`) is a pre-release cross-platform desktop application framework written in [V](https://vlang.io) (`0.5.3+`). Instead of bundling a heavyweight Chromium runtime, Vulpi pairs a native V host, deny-by-default capability gating, and typed IPC with each operating system's built-in webview:
 
-- **Native Desktop Capabilities:** Cross-platform system tray, native application & context menus, file/folder/message dialogs, clipboard, desktop notifications, global shortcuts, allowlisted shell & sidecar execution, SQLite database plugin, OS keychain secure storage, custom URL scheme deep links, user-controlled autostart, single-instance guard, persistent window state, and native file drag-and-drop.
-- **Official Plugins, Confinement & Streaming (`81` Commands):** Dependency-ordered `PluginHost` and capability-scoped `PluginContext` powering `fs` (multi-root + `BinaryStore` `vulpi://ipc-bin/`), `storage`, `http` (streaming + SSRF/DNS-rebinding guards), `log`, `osinfo`, `i18n`, `confinement` (Landlock, Seccomp-BPF, Seatbelt, Win32 Job Objects), `opener`, `idle`, `paths`, `localhost`, `oauth`, `power`, `connectivity`, `printing`, and `process_info`, alongside `GrantRegistry` and `asset://` HTTP `206 Range` streaming (`AssetRegistry`).
+- **Native Desktop Capabilities:** Cross-platform system tray, native application & context menus, file/folder/message dialogs, clipboard, desktop notifications, global shortcuts, confined shell & sidecar execution (`sidecar.Manager`), SQLite database plugin, OS keychain secure storage, custom URL scheme deep links, user-controlled autostart, single-instance guard, persistent window state, and native file drag-and-drop.
+- **Official Plugins, Confinement & Streaming (`103` Commands):** Dependency-ordered `PluginHost` and capability-scoped `PluginContext` powering `fs` (multi-root + `BinaryStore` `vulpi://ipc-bin/`), `storage`, `http` (streaming + SSRF/DNS-rebinding guards), `log`, `osinfo`, `i18n`, `confinement` (Landlock, Seccomp-BPF, Seatbelt, Win32 Job Objects), `opener`, `idle`, `paths`, `localhost`, `oauth`, `power`, `connectivity`, `printing`, and `process_info`, alongside `GrantRegistry`, `WebviewDesktopHost`, and `asset://` HTTP `206 Range` streaming (`AssetRegistry`).
 - **Typed Configuration Schemas (`Draft 2020-12`):** Canonical schemas at `https://vulpi-apps.github.io/schemas/v1/vulpi.config.schema.json` ([`schemas/v1`](https://github.com/vulpi-apps/vulpi/tree/main/schemas/v1)) with IDE autocomplete, `vulpi schema`, `vulpi check`, and `vulpi migrate` for `vulpi.config.json`, capability manifests, updater feeds, and resource manifests.
 - **Full `vulpi` CLI, Cross-OS Bundler & Ed25519 Signed Updater:** Full CLI (`doctor`, `info`, `capabilities`, `version`, `schema`, `init`, `build`, `dev`, `run`, `test`, `check`, `lint`, `bundle`, `package`, `inspect`, `plugin`, `permissions`, `update`, `migrate`, `benchmark`, `clean`, `codegen`, `completion`) with Linux (`.desktop`, `.deb`, AppImage, RPM, `.tar.gz`), macOS (`.app`, `.dmg`, `.pkg`), and Windows (bundle, NSIS, WiX MSI) packaging, `SHA256SUMS`, CycloneDX/SPDX SBOMs, build provenance attestations, and RFC 8032 Ed25519 update verification.
-- **Install & CI Distribution:** Available via [Homebrew](https://github.com/vulpi-apps/homebrew-tap) (`brew tap vulpi-apps/tap && brew install vulpi`), live Arch Linux AUR ([`vulpi`](https://aur.archlinux.org/packages/vulpi) / [`vulpi-bin`](https://aur.archlinux.org/packages/vulpi-bin)), cross-OS [`v0.15.0` release archives](https://github.com/vulpi-apps/vulpi/releases/tag/v0.15.0), GitHub Actions (`vulpi-apps/action@v1`), [Create-Vlang-App (`0.2.4`)](https://github.com/Create-Vlang-App/create-vlang-app), [Create-Node-App](https://github.com/Create-Node-App/cna-templates), and the `@vulpi-apps/*` npm workspace (`@vulpi-apps/cli`, `@vulpi-apps/api`, `@vulpi-apps/sdk`, `@vulpi-apps/vite-plugin`).
+- **Install & CI Distribution:** Available via [Homebrew](https://github.com/vulpi-apps/homebrew-tap) (`brew tap vulpi-apps/tap && brew install vulpi`), live Arch Linux AUR ([`vulpi`](https://aur.archlinux.org/packages/vulpi) / [`vulpi-bin`](https://aur.archlinux.org/packages/vulpi-bin)), cross-OS [`v0.16.0` release archives](https://github.com/vulpi-apps/vulpi/releases/tag/v0.16.0), GitHub Actions (`vulpi-apps/action@v1`), [Create-Vlang-App (`0.2.4`)](https://github.com/Create-Vlang-App/create-vlang-app), [Create-Node-App](https://github.com/Create-Node-App/cna-templates), and the `@vulpi-apps/*` npm workspace (`@vulpi-apps/cli`, `@vulpi-apps/api`, `@vulpi-apps/sdk`, `@vulpi-apps/vite-plugin`).
 
 ---
 
@@ -126,14 +126,14 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
         </a>
       </p>
       <h3><a href="https://github.com/vulpi-apps/vulpi">vulpi-apps/vulpi</a></h3>
-      <p><strong>Core V Framework &amp; Native CLI</strong> (<code>v0.15.0</code>)</p>
+      <p><strong>Core V Framework &amp; Native CLI</strong> (<code>v0.16.0</code>)</p>
       <p align="left">
-        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2), native desktop integrations, <code>GrantRegistry</code>, <code>AssetRegistry</code>, Draft 2020-12 <code>schemas/v1</code>, Ed25519 <code>updater</code>, cross-OS <code>bundler</code>, and the full <code>vulpi</code> CLI.
+        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2), native desktop integrations, confined sidecars, <code>GrantRegistry</code>, <code>AssetRegistry</code>, Draft 2020-12 <code>schemas/v1</code>, Ed25519 <code>updater</code>, cross-OS <code>bundler</code>, and the full <code>vulpi</code> CLI.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md">Status</a> ·
         <a href="https://github.com/vulpi-apps/vulpi/tree/main/docs/adr">ADRs</a> ·
-        <a href="https://github.com/vulpi-apps/vulpi/releases/tag/v0.15.0">Release v0.15.0</a>
+        <a href="https://github.com/vulpi-apps/vulpi/releases/tag/v0.16.0">Release v0.16.0</a>
       </p>
     </td>
     <td align="center" width="50%" valign="top">
@@ -297,14 +297,14 @@ vulpi-apps/website ──► vulpi-apps/vulpi-apps.github.io (https://vulpi-apps
 
 ## Honest Pre-Release Maturity Summary
 
-Vulpi is **pre-release (`v0.15.0`)** and **not yet production-validated**. Verified status from [`vulpi/STATUS.md`](https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md):
+Vulpi is **pre-release (`v0.16.0`)** and **not yet production-validated**. Verified status from [`vulpi/STATUS.md`](https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md):
 
 | Area | Maturity Level | Verified Evidence |
 |---|---:|---|
-| Core `capabilities`, `ipc`, `platform`, `window`, `runtime` | **4** (Unit tested) | `v test` per module via `bin/test`; multi-window & `boehm_fork_linux.h` TCC `v run` fix |
+| Core `capabilities`, `ipc`, `platform`, `window`, `runtime` | **4** (Unit tested) | `v test` per module via `bin/test`; multi-window, `async_workers` `dispatch_main`, &amp; `boehm_fork_linux.h` TCC `v run` fix |
 | Linux WebKitGTK 4.1 / macOS WKWebView / Windows WebView2 | **6** (Platform verified) | CI build + unit tests + live bridge dispatch probes (`os.info` allowed, `fs.read` denied) |
-| Native Desktop Capabilities (tray, menus, dialogs, clipboard, notifications, shortcuts, sidecars, SQLite, secure storage, deep links, autostart, single instance, window state, drag-and-drop) | **3–4** (Implemented / Unit tested) | Cross-platform Linux/macOS/Windows backends compiled & unit-tested in CI; live GUI verification pending |
-| Plugins, Confinement (`ADR-0011`), `GrantRegistry` & `asset://` | **4** (Unit tested) | 81 commands across `plugins/adapters`, `BinaryStore`, SSRF/DNS-rebinding `http`, `opener`, `idle`, `paths`, `confinement`, and `PluginTestHarness` |
+| Native Desktop Capabilities (tray, menus, dialogs, clipboard, notifications, shortcuts, sidecars, SQLite, secure storage, deep links, autostart, single instance, window state, drag-and-drop) | **3–4** (Implemented / Unit tested) | Cross-platform Linux/macOS/Windows backends &amp; `WebviewDesktopHost` compiled &amp; unit-tested in CI; live GUI verification pending |
+| Plugins, Confinement (`ADR-0011`), `GrantRegistry` &amp; `asset://` | **4** (Unit tested) | 103 commands across `plugins/adapters`, `sidecar_adapters`, `BinaryStore`, SSRF/DNS-rebinding `http`, `opener`, `idle`, `paths`, `confinement`, and `PluginTestHarness` |
 | Full `vulpi` CLI, Draft 2020-12 Schemas, Cross-OS `bundler` & Ed25519 `updater` | **4–5** (Unit / `.deb` CI tested) | Full CLI (`schema`, `check`, `migrate`, `build`, `bundle`, `package`, `codegen`, etc.); `.deb` CI smoke; RFC 8032 vectors; multi-OS release tarballs + SBOMs + provenance |
 | `vulpi` Module Layout & Scaffolding (`Create-Vlang-App` `0.2.4` / `Create-Node-App`) | **5** (Integration tested) | Root `v.mod` installable via `v install --git`; `cva-templates` upgraded & passing; `cna-templates` integration in review |
 | `vulpi-apps/js` (`@vulpi-apps/*` npm workspaces) | **4** (Unit tested) | `tsc` + `node --test` + tarball install verification across `npm`/`pnpm`/`yarn`/`bun` green; unpublished on npm |
