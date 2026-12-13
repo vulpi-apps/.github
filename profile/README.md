@@ -132,7 +132,7 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md">Status</a> ·
-        <a href="https://github.com/vulpi-apps/vulpi/tree/main/docs/adr">ADRs</a> ·
+        <a href="https://github.com/vulpi-apps/vulpi/tree/main/docs/adr">Architecture</a> ·
         <a href="https://github.com/vulpi-apps/vulpi/releases/tag/v0.16.0">Release v0.16.0</a>
       </p>
     </td>
@@ -167,9 +167,9 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
     </td>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/homebrew-tap">vulpi-apps/homebrew-tap</a></h3>
-      <p><strong>Official Homebrew Tap</strong> (<code>v0.15.0</code>)</p>
+      <p><strong>Official Homebrew Tap</strong> (<code>v0.16.0</code>)</p>
       <p align="left">
-        Official Homebrew formula tap (<code>brew tap vulpi-apps/tap &amp;&amp; brew install vulpi</code>) synced to <code>v0.15.0</code> across macOS (<code>arm64</code>/<code>x86_64</code>) and Linux (<code>arm64</code>/<code>x86_64</code>) with automated release-dispatch formula updates and CI verification.
+        Official Homebrew formula tap (<code>brew tap vulpi-apps/tap &amp;&amp; brew install vulpi</code>) synced to <code>v0.16.0</code> across macOS (<code>arm64</code>/<code>x86_64</code>) and Linux (<code>arm64</code>/<code>x86_64</code>) with automated release-dispatch formula updates and CI verification.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/homebrew-tap/blob/main/README.md">README</a> ·
@@ -180,9 +180,9 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
   <tr>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/aur-package">vulpi-apps/aur-package</a></h3>
-      <p><strong>Arch Linux AUR Packages</strong> (<code>live · v0.15.0</code>)</p>
+      <p><strong>Arch Linux AUR Packages</strong> (<code>live · v0.16.0</code>)</p>
       <p align="left">
-        Official Arch Linux AUR packages (<a href="https://aur.archlinux.org/packages/vulpi"><code>vulpi</code></a> source build and <a href="https://aur.archlinux.org/packages/vulpi-bin"><code>vulpi-bin</code></a> prebuilt binary, <code>0.15.0</code>) with container-tested <code>makepkg</code> CI and automated release synchronization.
+        Official Arch Linux AUR packages (<a href="https://aur.archlinux.org/packages/vulpi"><code>vulpi</code></a> source build and <a href="https://aur.archlinux.org/packages/vulpi-bin"><code>vulpi-bin</code></a> prebuilt binary, <code>0.16.0</code>) with container-tested <code>makepkg</code> CI and automated release synchronization.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/aur-package/blob/main/README.md">README</a> ·
@@ -192,7 +192,7 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
     </td>
     <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/examples">vulpi-apps/examples</a></h3>
-      <p><strong>Reference Applications</strong> (<code>v0.15.0 · 10 apps</code>)</p>
+      <p><strong>Reference Applications</strong> (<code>v0.16.0 · 10 apps</code>)</p>
       <p align="left">
         Cross-platform examples tested headless and under Xvfb <code>--smoke</code>: <code>multimedia-studio</code>, <code>ai-app-playground</code>, <code>streaming-workbench</code>, <code>desktop-notes-studio</code>, <code>notes</code>, <code>plugin-bridge</code>, <code>ipc-echo</code>, <code>markdown-editor</code>, <code>multi-window</code>, and <code>minimal</code>.
       </p>
@@ -304,13 +304,13 @@ Vulpi is **pre-release (`v0.16.0`)** and **not yet production-validated**. Verif
 | Core `capabilities`, `ipc`, `platform`, `window`, `runtime` | **4** (Unit tested) | `v test` per module via `bin/test`; multi-window, `async_workers` `dispatch_main`, &amp; `boehm_fork_linux.h` TCC `v run` fix |
 | Linux WebKitGTK 4.1 / macOS WKWebView / Windows WebView2 | **6** (Platform verified) | CI build + unit tests + live bridge dispatch probes (`os.info` allowed, `fs.read` denied) |
 | Native Desktop Capabilities (tray, menus, dialogs, clipboard, notifications, shortcuts, sidecars, SQLite, secure storage, deep links, autostart, single instance, window state, drag-and-drop) | **3–4** (Implemented / Unit tested) | Cross-platform Linux/macOS/Windows backends &amp; `WebviewDesktopHost` compiled &amp; unit-tested in CI; live GUI verification pending |
-| Plugins, Confinement (`ADR-0011`), `GrantRegistry` &amp; `asset://` | **4** (Unit tested) | 103 commands across `plugins/adapters`, `sidecar_adapters`, `BinaryStore`, SSRF/DNS-rebinding `http`, `opener`, `idle`, `paths`, `confinement`, and `PluginTestHarness` |
+| Plugins, OS Confinement, `GrantRegistry` &amp; `asset://` | **4** (Unit tested) | 103 commands across `plugins/adapters`, `sidecar_adapters`, `BinaryStore`, SSRF/DNS-rebinding `http`, `opener`, `idle`, `paths`, `confinement`, and `PluginTestHarness` |
 | Full `vulpi` CLI, Draft 2020-12 Schemas, Cross-OS `bundler` & Ed25519 `updater` | **4–5** (Unit / `.deb` CI tested) | Full CLI (`schema`, `check`, `migrate`, `build`, `bundle`, `package`, `codegen`, etc.); `.deb` CI smoke; RFC 8032 vectors; multi-OS release tarballs + SBOMs + provenance |
 | `vulpi` Module Layout & Scaffolding (`Create-Vlang-App` `0.2.4` / `Create-Node-App`) | **5** (Integration tested) | Root `v.mod` installable via `v install --git`; `cva-templates` upgraded & passing; `cna-templates` integration in review |
 | `vulpi-apps/js` (`@vulpi-apps/*` npm workspaces) | **4** (Unit tested) | `tsc` + `node --test` + tarball install verification across `npm`/`pnpm`/`yarn`/`bun` green; unpublished on npm |
-| CI & Distribution (`action@v1`, `homebrew-tap`, live AUR `vulpi`/`vulpi-bin`) | **4–5** (CI / AUR live) | `@v1` GitHub Action, `v0.15.0` Homebrew tap, and live Arch AUR packages verified |
+| CI & Distribution (`action@v1`, `homebrew-tap`, live AUR `vulpi`/`vulpi-bin`) | **4–5** (CI / AUR live) | `@v1` GitHub Action, `v0.16.0` Homebrew tap, and live Arch AUR packages verified |
 | `examples` & `benchmarks` | **4–5** (Headless + Xvfb / WebKitGTK live) | 10 examples pass headless & Xvfb `--smoke`; live Linux WebKitGTK E2E IPC, PSS & 1 GiB streaming measured |
-| Mobile (`Android` / `iOS`, ADR 0009) & Optional CEF (`ADR 0002`) | **2** (Designed / Scaffolded) | Transport contracts, C-codegen / `_d_cef.v` scaffolding only; no device builds or bundled Chromium |
+| Mobile (`Android` / `iOS`) & Optional CEF Backend | **2** (Designed / Scaffolded) | Transport contracts, C-codegen / `_d_cef.v` scaffolding only; no device builds or bundled Chromium |
 
 ---
 
