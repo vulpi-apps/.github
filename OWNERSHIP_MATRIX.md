@@ -50,19 +50,19 @@ The core team (`@ulises-jeremias` & contributors) owns and maintains:
 
 | Repository | Role & Ownership Scope | Current Status |
 |---|---|---|
-| [`vulpi-apps/vulpi`](https://github.com/vulpi-apps/vulpi) | Core V framework, native webview backends, 14 integrated `@medvednikov` native capabilities, 12 non-reserved plugins + Plugin SDK, full CLI, bundler, signed updater | Active (`v0.13.0`, M1–M2 landed on `main`) |
-| [`vulpi-apps/js`](https://github.com/vulpi-apps/js) | npm workspaces monorepo (`@vulpi-apps/api`, `@vulpi-apps/sdk`, zero-postinstall `@vulpi-apps/cli` + platform packages, `vite-plugin`, `test`, `plugin-sdk`, `automation`, `plugin-*`) | Active (`0.14.0` workspace aligned, CI green; unpublished on npm) |
+| [`vulpi-apps/vulpi`](https://github.com/vulpi-apps/vulpi) | Core V framework, native webview backends, 14 integrated `@medvednikov` native capabilities, 12 non-reserved plugins + Plugin SDK, full CLI, bundler, signed updater | Active (`v0.16.1` tagged on `main`) |
+| [`vulpi-apps/js`](https://github.com/vulpi-apps/js) | npm workspaces monorepo (`@vulpi-apps/api`, `@vulpi-apps/sdk`, zero-postinstall `@vulpi-apps/cli` + platform packages, `vite-plugin`, `test`, `plugin-sdk`, `automation`, `plugin-*`) | Live on npm (`0.14.3` with `v0.16.1` binaries, CI green) |
 | [`vulpi-apps/action`](https://github.com/vulpi-apps/action) | Official composite GitHub Action to install/verify `vulpi` CLI, run frontend builds, `check`/`build`/`bundle`, emit `SHA256SUMS` & Ed25519 updater manifests | Active (multi-OS CI + MegaLinter green) |
-| [`vulpi-apps/homebrew-tap`](https://github.com/vulpi-apps/homebrew-tap) | Official Homebrew tap (`brew tap vulpi-apps/tap && brew install vulpi`) with automated release-dispatch formula updates | Active (CI green) |
-| [`vulpi-apps/aur-package`](https://github.com/vulpi-apps/aur-package) | Official Arch Linux AUR definitions (`vulpi` source & `vulpi-bin` binary) with `makepkg` CI and release sync automation | Active (CI green) |
+| [`vulpi-apps/homebrew-tap`](https://github.com/vulpi-apps/homebrew-tap) | Official Homebrew tap (`brew tap vulpi-apps/tap && brew install vulpi`) with automated release-dispatch formula updates | Active (`v0.16.1`, CI green) |
+| [`vulpi-apps/aur-package`](https://github.com/vulpi-apps/aur-package) | Official Arch Linux AUR definitions (`vulpi` source & `vulpi-bin` binary) with `makepkg` CI and release sync automation | Active (`v0.16.1`, CI green) |
 | [`vulpi-apps/examples`](https://github.com/vulpi-apps/examples) | Headless reference applications (`minimal`, `multi-window`, `markdown-editor`, `ipc-echo`, `plugin-bridge`, `notes`) | Active (level 4 headless CI green) |
 | [`vulpi-apps/benchmarks`](https://github.com/vulpi-apps/benchmarks) | Reproducible startup, binary size, RSS, and in-process IPC dispatch benchmarks | Active (level 4 headless CI green) |
 | [`vulpi-apps/conformance`](https://github.com/vulpi-apps/conformance) | Cross-repo standards checker, single-source version gates, and `competitive-matrix.json` validation | Active (CI green) |
 | [`vulpi-apps/website`](https://github.com/vulpi-apps/website) | Accessible EN/ES documentation and website source | Live (`Pages` CI green) |
 | [`vulpi-apps/vulpi-apps.github.io`](https://github.com/vulpi-apps/vulpi-apps.github.io) | GitHub Pages apex deployment host serving `https://vulpi-apps.github.io/` | Live (`HTTP 200`, `Pages` CI green) |
 | [`vulpi-apps/.github`](https://github.com/vulpi-apps/.github) | Org profile, Veasel-in-fox-costume brand suite, `ENGINEERING_STANDARDS.md`, `OWNERSHIP_MATRIX.md`, DangerJS policy, MegaLinter defaults | Active (`Standards CI` + `MegaLinter` green) |
-| [`Create-Vlang-App/cva-templates`](https://github.com/Create-Vlang-App/cva-templates) | Official `templates/vulpi` V starter (`vulpi.runtime`, native `webview`, `MockBackend` tests; v0.14.0 addon upgrade in review) | Active (`templates/vulpi` live; upgrade PR open) |
-| [`Create-Node-App/cna-templates`](https://github.com/Create-Node-App/cna-templates) | Official Node/frontend `vulpi-desktop` starter template & extension (`@vulpi-apps/api`, `@vulpi-apps/cli`, `@vulpi-apps/vite-plugin`) | Integration PR open (`cna-templates#497`) |
+| [`Create-Vlang-App/cva-templates`](https://github.com/Create-Vlang-App/cva-templates) | Official `templates/vulpi` V starter (`vulpi.runtime`, native `webview`, `MockBackend` tests; v0.14.0 addon upgrade in review) | Active (`templates/vulpi` live) |
+| [`Create-Node-App/cna-templates`](https://github.com/Create-Node-App/cna-templates) | Official Node/frontend `vulpi-desktop` starter template & extension (`@vulpi-apps/api`, `@vulpi-apps/cli`, `@vulpi-apps/vite-plugin`) | Merged & live (`cna-templates#497`) |
 
 ---
 
