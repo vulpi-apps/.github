@@ -2,6 +2,7 @@
 exclude = [
   # Pending M0/M5 apex GitHub Pages repository & deployment.
   '^https://vulpi-apps\.github\.io/?$',
+  '^https://vulpi-apps\.github\.io/schemas/.*$',
   '^https://github\.com/vulpi-apps/vulpi-apps\.github\.io(?:/.*)?$',
   # Files introduced by the M0 standards PR before merge to main.
   '^https://github\.com/vulpi-apps/\.github/blob/main/(?:ENGINEERING_STANDARDS|OWNERSHIP_MATRIX|TAKEOVER_AUDIT)\.md$',
