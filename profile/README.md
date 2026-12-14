@@ -16,38 +16,38 @@
   </p>
   <p>
     <a href="https://github.com/vulpi-apps/vulpi/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/vulpi/actions/workflows/ci.yml/badge.svg?branch=main" alt="vulpi CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/vulpi/ci.yml?branch=main&style=flat&logo=github&label=vulpi" alt="vulpi CI">
     </a>
     <a href="https://github.com/vulpi-apps/js/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/js/actions/workflows/ci.yml/badge.svg?branch=main" alt="js CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/js/ci.yml?branch=main&style=flat&logo=github&label=js" alt="js CI">
     </a>
     <a href="https://github.com/vulpi-apps/action/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/action/actions/workflows/ci.yml/badge.svg?branch=main" alt="action CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/action/ci.yml?branch=main&style=flat&logo=github&label=action" alt="action CI">
     </a>
     <a href="https://github.com/vulpi-apps/homebrew-tap/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/homebrew-tap/actions/workflows/ci.yml/badge.svg?branch=main" alt="homebrew-tap CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/homebrew-tap/ci.yml?branch=main&style=flat&logo=github&label=homebrew-tap" alt="homebrew-tap CI">
     </a>
     <a href="https://github.com/vulpi-apps/aur-package/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/aur-package/actions/workflows/ci.yml/badge.svg?branch=main" alt="aur-package CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/aur-package/ci.yml?branch=main&style=flat&logo=github&label=aur-package" alt="aur-package CI">
     </a>
     <br>
     <a href="https://github.com/vulpi-apps/examples/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/examples/actions/workflows/ci.yml/badge.svg?branch=main" alt="examples CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/examples/ci.yml?branch=main&style=flat&logo=github&label=examples" alt="examples CI">
     </a>
     <a href="https://github.com/vulpi-apps/benchmarks/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/benchmarks/actions/workflows/ci.yml/badge.svg?branch=main" alt="benchmarks CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/benchmarks/ci.yml?branch=main&style=flat&logo=github&label=benchmarks" alt="benchmarks CI">
     </a>
     <a href="https://github.com/vulpi-apps/conformance/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/conformance/actions/workflows/ci.yml/badge.svg?branch=main" alt="conformance CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/conformance/ci.yml?branch=main&style=flat&logo=github&label=conformance" alt="conformance CI">
     </a>
     <a href="https://github.com/vulpi-apps/website/actions/workflows/pages.yml">
-      <img src="https://github.com/vulpi-apps/website/actions/workflows/pages.yml/badge.svg?branch=main" alt="website Pages">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/website/pages.yml?branch=main&style=flat&logo=github&label=website" alt="website Pages">
     </a>
     <a href="https://github.com/vulpi-apps/vulpi-apps.github.io/actions/workflows/pages.yml">
-      <img src="https://github.com/vulpi-apps/vulpi-apps.github.io/actions/workflows/pages.yml/badge.svg?branch=main" alt="vulpi-apps.github.io Pages">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/vulpi-apps.github.io/pages.yml?branch=main&style=flat&logo=github&label=vulpi-apps.github.io" alt="vulpi-apps.github.io Pages">
     </a>
     <a href="https://github.com/vulpi-apps/.github/actions/workflows/ci.yml">
-      <img src="https://github.com/vulpi-apps/.github/actions/workflows/ci.yml/badge.svg?branch=main" alt=".github Standards CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/.github/ci.yml?branch=main&style=flat&logo=github&label=.github" alt=".github Standards CI">
     </a>
   </p>
   <p>
