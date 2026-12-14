@@ -40,6 +40,12 @@
     <a href="https://github.com/vulpi-apps/conformance/actions/workflows/ci.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/conformance/ci.yml?branch=main&style=flat&logo=github&label=conformance" alt="conformance CI">
     </a>
+    <a href="https://github.com/vulpi-apps/dez/actions/workflows/build.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/dez/build.yml?branch=main&style=flat&logo=github&label=dez" alt="dez Build &amp; Test CI">
+    </a>
+    <a href="https://github.com/vulpi-apps/dez/actions/workflows/e2e.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/dez/e2e.yml?branch=main&style=flat&logo=github&label=dez%20e2e" alt="dez E2E UI Tests">
+    </a>
     <a href="https://github.com/vulpi-apps/website/actions/workflows/pages.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/vulpi-apps/website/pages.yml?branch=main&style=flat&logo=github&label=website" alt="website Pages">
     </a>
@@ -77,6 +83,7 @@
     <a href="https://github.com/vulpi-apps/examples"><strong>examples</strong></a> ·
     <a href="https://github.com/vulpi-apps/benchmarks"><strong>benchmarks</strong></a> ·
     <a href="https://github.com/vulpi-apps/conformance"><strong>conformance</strong></a> ·
+    <a href="https://github.com/vulpi-apps/dez"><strong>dez</strong></a> ·
     <a href="https://github.com/vulpi-apps/vulpi/tree/main/docs/adr"><strong>Architecture</strong></a> ·
     <a href="../ENGINEERING_STANDARDS.md"><strong>Standards</strong></a> ·
     <a href="../CONTRIBUTING.md"><strong>Contributing</strong></a>
@@ -103,6 +110,7 @@
 |---|---|---|
 | [**Veasel (`veasel-labs/veasel`)**](https://github.com/veasel-labs/veasel) | AI workspace & coding orchestrator powered by native Vulpi | Multi-platform native desktop builds packaged as Linux `AppImage` & `.deb`, macOS `.dmg`, and Windows `.exe` |
 | [**Vlang Science Studio (`vlang-science/studio`)**](https://github.com/vlang-science/studio) | Reactive scientific, quantum (QEC), PQC & AI notebook desktop integration | Built in pure V + Vulpi with sandboxed reactive notebooks and WCAG 2.2 AA scientific visualizers |
+| [**Dez (`vulpi-apps/dez`)**](https://github.com/vulpi-apps/dez) | Plain-text AI multimedia studio powered by native Vulpi (`src-vulpi/`) | Native V desktop host (`src-vulpi/`) with WebView UI, typed IPC, and Playwright E2E CI |
 | [**Vulpi Reference Apps (`vulpi-apps/examples`)**](https://github.com/vulpi-apps/examples) | Ten cross-platform reference apps (`multimedia-studio`, `ai-app-playground`, `streaming-workbench`, `desktop-notes-studio`, and 6 core starters) | Exercises `asset://` `206 Range` streaming, `GrantRegistry`, custom `SchemeGate`, `http.stream` SSE over `ipc.Channel`, `vulpi://ipc-bin/`, tray, menus, and headless `MockBackend` tests |
 
 ---
@@ -258,7 +266,19 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2" valign="top">
+    <td align="center" width="50%" valign="top">
+      <h3><a href="https://github.com/vulpi-apps/dez">vulpi-apps/dez</a></h3>
+      <p><strong>Plain-Text AI Multimedia Studio</strong> (<code>native Vulpi</code>)</p>
+      <p align="left">
+        Plain-text AI multimedia studio powered by a native Vulpi V host (<code>src-vulpi/</code>), WebView frontend, typed IPC, cross-OS desktop builds, and automated Playwright E2E UI verification.
+      </p>
+      <p>
+        <a href="https://github.com/vulpi-apps/dez/blob/main/README.md">README</a> ·
+        <a href="https://github.com/vulpi-apps/dez/actions/workflows/build.yml">Build CI</a> ·
+        <a href="https://github.com/vulpi-apps/dez/actions/workflows/e2e.yml">E2E CI</a>
+      </p>
+    </td>
+    <td align="center" width="50%" valign="top">
       <h3><a href="https://github.com/vulpi-apps/.github">vulpi-apps/.github</a></h3>
       <p><strong>Governance, Standards &amp; Brand</strong> (<code>active</code>)</p>
       <p align="left">
@@ -294,6 +314,7 @@ vulpi-apps/.github (governance, standards, Danger, brand assets)
            ├──► vulpi-apps/conformance (matrix, standards, cross-repo gates)
            ├──► vulpi-apps/examples (10 reference desktop apps)
            ├──► vulpi-apps/benchmarks (live WebKitGTK, BinaryStore, 206 Range & IPC suite)
+           ├──► vulpi-apps/dez (plain-text AI multimedia studio on src-vulpi/)
            ├──► Create-Vlang-App/cva-templates (0.2.4 · templates/vulpi)
            └──► Create-Node-App/cna-templates (vulpi-desktop template & extension)
 vulpi-apps/website ──► vulpi-apps/vulpi-apps.github.io (https://vulpi-apps.github.io/)
