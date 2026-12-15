@@ -70,6 +70,9 @@
     <a href="https://aur.archlinux.org/packages/vulpi">
       <img src="https://img.shields.io/aur/version/vulpi?style=flat&color=1793D1&label=AUR" alt="AUR vulpi">
     </a>
+    <a href="https://securityscorecards.dev/viewer/?uri=github.com/vulpi-apps/vulpi">
+      <img src="https://api.securityscorecards.dev/projects/github.com/vulpi-apps/vulpi/badge" alt="OpenSSF Scorecard">
+    </a>
     <img src="https://img.shields.io/badge/License-MIT-34D399?style=flat" alt="MIT License">
   </p>
   <p>
@@ -87,6 +90,13 @@
     <a href="https://github.com/vulpi-apps/vulpi/tree/main/docs/adr"><strong>Architecture</strong></a> ·
     <a href="../ENGINEERING_STANDARDS.md"><strong>Standards</strong></a> ·
     <a href="../CONTRIBUTING.md"><strong>Contributing</strong></a>
+  </p>
+  <p>
+    <strong>Supply-Chain Security:</strong>
+    <a href="https://vulpi-apps.github.io/docs/security/">Security Posture</a> ·
+    <a href="https://securityscorecards.dev/viewer/?uri=github.com/vulpi-apps/vulpi">OpenSSF Scorecard (<code>vulpi</code>)</a> ·
+    <a href="https://securityscorecards.dev/viewer/?uri=github.com/vulpi-apps/js">OpenSSF Scorecard (<code>js</code>)</a> ·
+    <a href="../SECURITY.md">Security Policy</a>
   </p>
 </div>
 
@@ -376,7 +386,7 @@ Vulpi is **pre-release** and **not yet production-validated**. Verified status f
 ## Governance, Standards & Contributing
 
 - **Standards & Governance:** [Engineering Standards](../ENGINEERING_STANDARDS.md) · [Governance](../GOVERNANCE.md) · [Contributing](../CONTRIBUTING.md)
-- **Community & Security:** [Security Policy](../SECURITY.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support](../SUPPORT.md)
+- **Community & Security:** [Security Policy](../SECURITY.md) · [Security Posture](https://vulpi-apps.github.io/docs/security/) · [OpenSSF Scorecard](https://securityscorecards.dev/viewer/?uri=github.com/vulpi-apps/vulpi) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support](../SUPPORT.md)
 
 ---
 
