@@ -193,6 +193,18 @@ test('resolves org repo configs and exempts bots', () => {
 	const dotGithub = resolveDangerConfig('vulpi-apps/.github');
 	assert.equal(dotGithub.repoName, 'vulpi-apps/.github');
 	assert.ok(dotGithub.knownTopLevelDirs.includes('assets'));
+	const examplesCfg = resolveDangerConfig('vulpi-apps/examples');
+	assert.equal(examplesCfg.repoName, 'vulpi-apps/examples');
+	for (const dir of [
+		'ai-app-playground',
+		'desktop-notes-studio',
+		'mobile-probe',
+		'multimedia-studio',
+		'notes',
+		'streaming-workbench',
+	]) {
+		assert.ok(examplesCfg.knownTopLevelDirs.includes(dir), `missing examples dir: ${dir}`);
+	}
 	assert.equal(resolveDangerConfig('vulpi-apps/conformance').repoName, 'vulpi-apps/conformance');
 	assert.equal(resolveDangerConfig('unknown/repo').repoName, 'vulpi-apps/vulpi');
 	assert.equal(isExemptBot({ user: { login: 'dependabot[bot]', type: 'Bot' } }), true);
