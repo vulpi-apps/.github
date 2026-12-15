@@ -92,6 +92,38 @@
 
 ---
 
+## Quickstart (`npm` / `npx` — Recommended)
+
+Start a new desktop app with **`npx`** — no global `vulpi` binary required:
+
+```bash
+# Scaffold a React + Vite + TypeScript + Vulpi desktop app (templates/vulpi-vite-starter)
+npx create-awesome-node-app my-app --template vulpi-starter
+cd my-app
+npm install
+npx vulpi doctor
+npm run dev
+```
+
+Or add the Vulpi CLI and TypeScript SDK to an existing frontend project:
+
+```bash
+npm install --save-dev @vulpi-apps/cli @vulpi-apps/api
+npx vulpi doctor
+npx vulpi check
+```
+
+> `npx vulpi doctor` and `npx vulpi check` run out of the box via `@vulpi-apps/cli` without V installed. `doctor` verifies whether **V `0.5.3+`** and your OS WebView headers (**Linux WebKitGTK 4.1**, **macOS WKWebView**, or **Windows WebView2**) are ready for native `npx vulpi dev` and `npx vulpi build --profile release` runs.
+
+- **AI Coding Agent Skills:** Install official Vulpi skills for Claude Code, Cursor, Codex, and OpenCode with `npx skills add vulpi-apps/vulpi`.
+- **Open Source Program:** Building an open-source desktop app on Vulpi? See the [Vulpi OSS Program](https://vulpi-apps.github.io/oss-program/) (`/oss-program/`).
+- **Other install channels (secondary):**
+  - **Homebrew:** `brew tap vulpi-apps/tap && brew install vulpi`
+  - **Arch Linux AUR:** `yay -S vulpi-bin` (prebuilt) or `yay -S vulpi` (source)
+  - **V-native scaffolding:** [`create-vlang-app`](https://github.com/Create-Vlang-App/create-vlang-app) (`templates/vulpi` + `vulpi-vite-ts`, `vulpi-react`, `vulpi-vue`, `vulpi-svelte` addons)
+
+---
+
 ## Core Capabilities
 
 **Vulpi** (`vulpi-apps`) is a pre-release cross-platform desktop application framework written in [V](https://vlang.io) (`0.5.3+`). Instead of bundling a heavyweight Chromium runtime, Vulpi pairs a native V host, deny-by-default capability gating, and typed IPC with each operating system's built-in webview:
@@ -296,7 +328,7 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
       <h3>Official Project Scaffolding Integrations</h3>
       <p align="left">
         <strong><a href="https://github.com/Create-Vlang-App/cva-templates">Create-Vlang-App (<code>0.2.4</code> · <code>cva-templates</code>)</a></strong> — Ships the official <code>templates/vulpi</code> desktop starter wired to <code>vulpi.runtime</code>, native <code>vulpi.webview</code>, typed IPC, composable addons, multi-OS CI, and headless <code>MockBackend</code> tests.<br>
-        <strong><a href="https://github.com/Create-Node-App/cna-templates">Create-Node-App (<code>cna-templates</code>)</a></strong> — Official Node/frontend <code>vulpi-desktop</code> starter template and composable extension powered by <code>@vulpi-apps/api</code>, <code>@vulpi-apps/cli</code>, and <code>@vulpi-apps/vite-plugin</code> (upstream integration in review).
+        <strong><a href="https://github.com/Create-Node-App/cna-templates">Create-Node-App (<code>cna-templates</code>)</a></strong> — Official Node/frontend Vulpi starters (<code>vulpi-starter</code> / <code>templates/vulpi-vite-starter</code>, plus Vue, Svelte, Solid, Next.js, and Vanilla) and the composable <code>vulpi-desktop</code> extension powered by <code>@vulpi-apps/api</code>, <code>@vulpi-apps/cli</code>, and <code>@vulpi-apps/vite-plugin</code>.
       </p>
     </td>
   </tr>
