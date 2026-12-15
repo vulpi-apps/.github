@@ -12,7 +12,7 @@
     <strong>Web technologies. Native power. Built with V.</strong>
   </p>
   <p>
-    Cross-platform desktop application ecosystem in <a href="https://vlang.io"><strong>V</strong></a> (<code>0.5.3+</code>) powered by native OS webviews (<strong>Linux WebKitGTK 4.1</strong>, <strong>macOS WKWebView</strong>, and <strong>Windows WebView2</strong>), typed IPC, deny-by-default capabilities, Ed25519 updater verification, and native app bundling.
+    Cross-platform desktop and mobile application ecosystem in <a href="https://vlang.io"><strong>V</strong></a> (<code>0.5.3+</code>) powered by native OS webviews (<strong>Linux WebKitGTK 4.1</strong>, <strong>macOS WKWebView</strong>, <strong>Windows WebView2</strong>, <strong>Android WebView</strong>, and <strong>iOS WKWebView</strong>), typed IPC, deny-by-default capabilities, Ed25519 updater verification, QR mobile dev flow, and native app bundling.
   </p>
   <p>
     <a href="https://github.com/vulpi-apps/vulpi/actions/workflows/ci.yml">
@@ -61,6 +61,8 @@
     <img src="https://img.shields.io/badge/Linux-WebKitGTK%204.1-F97316?style=flat" alt="Linux WebKitGTK 4.1">
     <img src="https://img.shields.io/badge/macOS-WKWebView-3B5373?style=flat" alt="macOS WKWebView">
     <img src="https://img.shields.io/badge/Windows-WebView2-0EA5E9?style=flat" alt="Windows WebView2">
+    <img src="https://img.shields.io/badge/Android-WebView%20JNI-3DDC84?style=flat" alt="Android WebView JNI">
+    <img src="https://img.shields.io/badge/iOS-WKWebView-111827?style=flat" alt="iOS WKWebView">
     <a href="https://github.com/vulpi-apps/vulpi/releases/latest">
       <img src="https://img.shields.io/github/v/release/vulpi-apps/vulpi?include_prereleases&style=flat&color=EA580C&label=Release" alt="Latest Release">
     </a>
@@ -141,7 +143,7 @@ npx vulpi check
 - **Native Desktop Capabilities:** Cross-platform system tray, native application & context menus, file/folder/message dialogs, clipboard, desktop notifications, global shortcuts, confined shell & sidecar execution (`sidecar.Manager`), SQLite database plugin, OS keychain secure storage, custom URL scheme deep links, user-controlled autostart, single-instance guard, persistent window state, and native file drag-and-drop.
 - **Official Plugins, Confinement & Streaming (`103` Commands):** Dependency-ordered `PluginHost` and capability-scoped `PluginContext` powering `fs` (multi-root + `BinaryStore` `vulpi://ipc-bin/`), `storage`, `http` (streaming + SSRF/DNS-rebinding guards), `log`, `osinfo`, `i18n`, `confinement` (Landlock, Seccomp-BPF, Seatbelt, Win32 Job Objects), `opener`, `idle`, `paths`, `localhost`, `oauth`, `power`, `connectivity`, `printing`, and `process_info`, alongside `GrantRegistry`, `WebviewDesktopHost`, and `asset://` HTTP `206 Range` streaming (`AssetRegistry`).
 - **Typed Configuration Schemas (`Draft 2020-12`):** Canonical schemas at `https://vulpi-apps.github.io/schemas/v1/vulpi.config.schema.json` ([`schemas/v1`](https://github.com/vulpi-apps/vulpi/tree/main/schemas/v1)) with IDE autocomplete, `vulpi schema`, `vulpi check`, and `vulpi migrate` for `vulpi.config.json`, capability manifests, updater feeds, and resource manifests.
-- **Full `vulpi` CLI, Cross-OS Bundler & Ed25519 Signed Updater:** Full CLI (`doctor`, `info`, `capabilities`, `version`, `schema`, `init`, `build`, `dev`, `run`, `test`, `check`, `lint`, `bundle`, `package`, `inspect`, `plugin`, `permissions`, `update`, `migrate`, `benchmark`, `clean`, `codegen`, `completion`) with Linux (`.desktop`, `.deb`, AppImage, RPM, `.tar.gz`), macOS (`.app`, `.dmg`, `.pkg`), and Windows (bundle, NSIS, WiX MSI) packaging, `SHA256SUMS`, CycloneDX/SPDX SBOMs, build provenance attestations, and RFC 8032 Ed25519 update verification.
+- **Full `vulpi` CLI, Cross-OS & Mobile Bundler, QR Dev Server & Ed25519 Updater:** Full CLI (`doctor`, `info`, `capabilities`, `version`, `schema`, `init`, `build --target`, `dev --target`, `run`, `test`, `check`, `lint`, `bundle`, `package`, `inspect`, `plugin`, `permissions`, `update`, `migrate`, `benchmark`, `clean`, `codegen`, `completion`) with Linux (`.desktop`, `.deb`, AppImage, RPM, `.tar.gz`), macOS (`.app`, `.dmg`, `.pkg`), Windows (bundle, NSIS, WiX MSI), Android (`.apk`, `.aab`), and iOS (Simulator `.app`, `.ipa`) packaging, pure-V ISO/IEC 18004 QR-code `vulpi dev --target` LAN install server, `SHA256SUMS`, CycloneDX/SPDX SBOMs, build provenance attestations, and RFC 8032 Ed25519 update verification.
 - **Install & CI Distribution:** Available directly on **npm** (`npm install --save-dev @vulpi-apps/cli @vulpi-apps/api`, with platform binary packages), [Homebrew](https://github.com/vulpi-apps/homebrew-tap) (`brew tap vulpi-apps/tap && brew install vulpi`), live Arch Linux AUR ([`vulpi`](https://aur.archlinux.org/packages/vulpi) / [`vulpi-bin`](https://aur.archlinux.org/packages/vulpi-bin)), cross-OS [release archives](https://github.com/vulpi-apps/vulpi/releases/latest), GitHub Actions (`vulpi-apps/action@v1`), [Create-Vlang-App (`cva-templates`)](https://github.com/Create-Vlang-App/create-vlang-app), and [Create-Node-App](https://github.com/Create-Node-App/cna-templates).
 
 ---
@@ -184,7 +186,7 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
       <h3><a href="https://github.com/vulpi-apps/vulpi">vulpi-apps/vulpi</a></h3>
       <p><strong>Core V Framework &amp; Native CLI</strong> (<code>latest</code>)</p>
       <p align="left">
-        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2), native desktop integrations, confined sidecars, <code>GrantRegistry</code>, <code>AssetRegistry</code>, Draft 2020-12 <code>schemas/v1</code>, Ed25519 <code>updater</code>, cross-OS <code>bundler</code>, and the full <code>vulpi</code> CLI.
+        Root installable V module (<code>vulpi.*</code>) with <code>capabilities</code>, <code>ipc</code>, <code>platform</code>, <code>window</code>, <code>runtime</code>, native <code>webview</code> backends (WebKitGTK 4.1, WKWebView, WebView2, Android WebView JNI, iOS WKWebView), native desktop integrations, confined sidecars, <code>GrantRegistry</code>, <code>AssetRegistry</code>, Draft 2020-12 <code>schemas/v1</code>, Ed25519 <code>updater</code>, cross-OS/mobile <code>bundler</code>, pure-V QR dev server, and the full <code>vulpi</code> CLI.
       </p>
       <p>
         <a href="https://github.com/vulpi-apps/vulpi/blob/main/STATUS.md">Status</a> ·
@@ -379,7 +381,8 @@ Vulpi is **pre-release** and **not yet production-validated**. Verified status f
 | `vulpi-apps/js` (`@vulpi-apps/*` npm workspaces) | **5** (Live on npm) | `@vulpi-apps/*` packages (staged with `vulpi` native binaries) live on `registry.npmjs.org`; `tsc`, `node --test`, and tarball install green |
 | CI & Distribution (`action@v1`, `homebrew-tap`, live AUR `vulpi`/`vulpi-bin`) | **4–5** (CI / AUR live) | `@v1` GitHub Action, Homebrew tap, and live Arch AUR packages verified |
 | `examples` & `benchmarks` | **4–5** (Headless + Xvfb / WebKitGTK live) | 10 examples pass headless & Xvfb `--smoke`; live Linux WebKitGTK E2E IPC, PSS & 1 GiB streaming measured |
-| Mobile (`Android` / `iOS`) & Optional CEF Backend | **2** (Designed / Scaffolded) | Transport contracts, C-codegen / `_d_cef.v` scaffolding only; no device builds or bundled Chromium |
+| Mobile (`Android` / `iOS`) | **4** (Unit & CI build/simulator tested) | Android `android.webkit.WebView` JNI + APK/AAB bundler, iOS `UIKit`+`WKWebView` + Simulator `.app`/`.ipa` bundler, pure-V QR encoder &amp; `vulpi dev --target` LAN server (`ADR-0009`, `ADR-0012`); physical devices &amp; store signing external |
+| Optional CEF Backend | **2** (Designed / Scaffolded) | Capability discovery &amp; `_d_cef.v` scaffolding only; default desktop/mobile builds carry zero bundled Chromium |
 
 ---
 
