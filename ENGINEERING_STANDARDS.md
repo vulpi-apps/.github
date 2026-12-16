@@ -13,7 +13,7 @@
 | Root `v.mod` + root module layout | **ADOPT** | `vulpi` uses root `v.mod` (`name: 'vulpi'`, `version`, `license: 'MIT'`, `repo_url`). External V consumers pin `https://github.com/vulpi-apps/vulpi@v<tag>`. |
 | `v fmt -verify` + `audit_public_docs.py` (`missing_public_docs=0`) + `v check-md` | **ADOPT** | Enforces formatting, 100% public API documentation coverage, and compiling Markdown code blocks (` ```v ignore ` for illustrative snippets). |
 | Sequential `bin/test` + `Makefile` + zero `systemd-run` in CI | **ADOPT** | Prevents local OOM and keeps Linux `-prod -cflags -fno-lto` parity; never embed `systemd-run` or workstation paths in CI workflows or `bin/test`. |
-| `ci.yml` (`changes` + `CI Gate`) + `v-lint.yml` (`V Lint Gate`) + 40-char Action SHAs + pinned V SHA | **ADOPT** | Pin all GitHub Actions by exact 40-char commit SHA and pin `vlang/setup-v` to exact V `0.5.3` commit SHA `60dc7622e6bc12996707172281b0e2dc8ee8445a`. |
+| `ci.yml` (`changes` + `CI Gate`) + `v-lint.yml` (`V Lint Gate`) + 40-char Action SHAs + pinned V SHA | **ADOPT** | Pin all GitHub Actions by exact 40-char commit SHA and pin `vlang/setup-v` to exact V `0.5.3` commit SHA `4446856e74ef128041009d756a0edbf8967a7130`. |
 | Cross-OS release smoke + `SHA256SUMS` + third-party `licenses/` bundle | **ADOPT** | Required for native `vulpi` CLI release tarballs and `@vulpi-apps/cli-*` platform packages. |
 | Deterministic benchmark pre-timing checks + honest `STATUS.md` | **ADOPT** | No fabricated competitor metrics; separate per-OS measurements; preserve raw sample runs. |
 | Astro 5 docs portal + `v doc` + link/browser WCAG 2.2 AA verification | **ADOPT** | Serves unified EN/ES docs and API reference on `https://vulpi-apps.github.io/`. |
@@ -35,8 +35,8 @@
 - To prevent unapproved top-level directory sprawl while supporting core modules and M1 tooling additions, `.github/danger/danger-core.mjs` and `conformance/check_repo_standards.py` explicitly allowlist `vulpi`'s `knownTopLevelDirs`:
 
 ```text
-.github, assets, bin, bundler, capabilities, cmd, docs, examples,
-ipc, platform, plugins, runtime, tools, updater, webview, window
+.clusterfuzzlite, .github, assets, bin, bundler, capabilities, cmd, docs, examples,
+fuzz, ipc, platform, plugins, runtime, schemas, skills, tools, updater, webview, window
 ```
 
 - **Nested `*/v.mod` policy:** `webview/v.mod` is preserved where required for `@VMODROOT` C/ObjC/C++ shim linking; legacy redundant submodule `v.mod` files are audited/cleaned up in M1 rather than adding new nested `v.mod` sprawl.
@@ -86,7 +86,7 @@ Downstream repositories must never become dependencies of `vulpi-apps/vulpi`. In
 
 1. **Action & Toolchain Pinning:**
    - Pin all GitHub Actions to **exact 40-char commit SHAs** (e.g., `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7`).
-   - Pin `vlang/setup-v` to `39e85ebb450a46c4411a8c23f3fd241e354bdc62` with `version: 60dc7622e6bc12996707172281b0e2dc8ee8445a` (V 0.5.3).
+   - Pin `vlang/setup-v` to `39e85ebb450a46c4411a8c23f3fd241e354bdc62` with `version: 4446856e74ef128041009d756a0edbf8967a7130` (V 0.5.3).
 2. **Workflow Permissions & Concurrency:**
    - Workflow-level `permissions: contents: read`; `persist-credentials: false` on `actions/checkout`.
    - `concurrency` cancels superseded PR runs (`cancel-in-progress: ${{ github.event_name == 'pull_request' }}`) without cancelling `main` builds.
