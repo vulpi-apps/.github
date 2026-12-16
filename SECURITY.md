@@ -11,7 +11,7 @@ Targets below are best-effort, not guarantees.
 
 Only the latest released minor line of each repository receives security fixes (pre-1.0). See each
 repository's releases page and, for the framework, its
-[security release policy](https://github.com/vulpi-apps/vulpi/blob/main/docs/SECURITY_RELEASE_POLICY.md).
+[releases](https://github.com/vulpi-apps/vulpi/releases).
 
 ## Reporting a Vulnerability
 
