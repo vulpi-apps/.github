@@ -4,7 +4,7 @@
       src="../assets/vulpi-logo.png"
       width="176"
       height="176"
-      alt="Vulpi — Veasel in a fox costume"
+      alt="Vulpi: Veasel in a fox costume"
     >
   </p>
   <h1>Vulpi</h1>
@@ -108,9 +108,9 @@
 
 ---
 
-## Quickstart (`npm` / `npx` — Recommended)
+## Quickstart (`npm` / `npx`, recommended)
 
-Start a new desktop app with **`npx`** — no global `vulpi` binary required:
+Start a new desktop app with **`npx`**. No global `vulpi` binary is required:
 
 ```bash
 # Scaffold a React + Vite + TypeScript + Vulpi desktop app (templates/vulpi-vite-starter)
@@ -343,8 +343,8 @@ Reproducible Linux (`x86_64`) benchmarks from [`vulpi-apps/benchmarks`](https://
     <td align="center" colspan="2" valign="top">
       <h3>Official Project Scaffolding Integrations</h3>
       <p align="left">
-        <strong><a href="https://github.com/Create-Vlang-App/cva-templates">Create-Vlang-App (<code>0.2.4</code> · <code>cva-templates</code>)</a></strong> — Ships the official <code>templates/vulpi</code> desktop starter wired to <code>vulpi.runtime</code>, native <code>vulpi.webview</code>, typed IPC, composable addons, multi-OS CI, and headless <code>MockBackend</code> tests.<br>
-        <strong><a href="https://github.com/Create-Node-App/cna-templates">Create-Node-App (<code>cna-templates</code>)</a></strong> — Official Node/frontend Vulpi starters (<code>vulpi-starter</code> / <code>templates/vulpi-vite-starter</code>, plus Vue, Svelte, Solid, Next.js, and Vanilla) and the composable <code>vulpi-desktop</code> extension powered by <code>@vulpi-apps/api</code>, <code>@vulpi-apps/cli</code>, and <code>@vulpi-apps/vite-plugin</code>.
+        <strong><a href="https://github.com/Create-Vlang-App/cva-templates">Create-Vlang-App (<code>0.2.4</code> · <code>cva-templates</code>)</a></strong>: ships the official <code>templates/vulpi</code> desktop starter wired to <code>vulpi.runtime</code>, native <code>vulpi.webview</code>, typed IPC, composable addons, multi-OS CI, and headless <code>MockBackend</code> tests.<br>
+        <strong><a href="https://github.com/Create-Node-App/cna-templates">Create-Node-App (<code>cna-templates</code>)</a></strong>: official Node/frontend Vulpi starters (<code>vulpi-starter</code> / <code>templates/vulpi-vite-starter</code>, plus Vue, Svelte, Solid, Next.js, and Vanilla) and the composable <code>vulpi-desktop</code> extension powered by <code>@vulpi-apps/api</code>, <code>@vulpi-apps/cli</code>, and <code>@vulpi-apps/vite-plugin</code>.
       </p>
     </td>
   </tr>
@@ -403,12 +403,12 @@ Vulpi is **pre-release** and **not yet production-validated**. Verified status f
       src="../assets/vulpi-mascot.png"
       width="148"
       height="148"
-      alt="Veasel wearing a fox costume — the Vulpi mascot"
+      alt="Veasel wearing a fox costume, the Vulpi mascot"
     >
   </p>
   <p>
     <sub>
-      <strong>Vulpi Mascot</strong> — V's official mascot <strong>Veasel</strong> in a fox hoodie costume.<br>
+      <strong>Vulpi Mascot:</strong> V's official mascot <strong>Veasel</strong> in a fox hoodie costume.<br>
       Veasel vector paths adapted from <a href="https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg"><code>vlang/v-mascot/veasel.svg</code></a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>); V emblem adapted from <a href="https://github.com/vlang/v-logo"><code>vlang/v-logo</code></a> (MIT). Vulpi code and brand templates are MIT-licensed.
     </sub>
   </p>
