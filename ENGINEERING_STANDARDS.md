@@ -55,7 +55,7 @@ vulpi-apps/.github (governance, standards, Danger, reusable workflows)
 vulpi-apps/website ──► vulpi-apps/vulpi-apps.github.io (GitHub Pages root site)
 ```
 
-Downstream repositories must never become dependencies of `vulpi-apps/vulpi`. Inside `vulpi`, `webview` imports `platform`/`capabilities`/`ipc`, and `runtime` imports `window` and `webview` — never vice versa.
+Downstream repositories must never become dependencies of `vulpi-apps/vulpi`. Inside `vulpi`, `webview` imports `platform`/`capabilities`/`ipc`, and `runtime` imports `window` and `webview`, never vice versa.
 
 ---
 
