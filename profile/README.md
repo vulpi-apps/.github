@@ -75,6 +75,9 @@
     <a href="https://securityscorecards.dev/viewer/?uri=github.com/vulpi-apps/vulpi">
       <img src="https://api.securityscorecards.dev/projects/github.com/vulpi-apps/vulpi/badge" alt="OpenSSF Scorecard">
     </a>
+    <a href="https://www.bestpractices.dev/projects/18268">
+      <img src="https://www.bestpractices.dev/projects/18268/badge" alt="OpenSSF Best Practices">
+    </a>
     <img src="https://img.shields.io/badge/License-MIT-34D399?style=flat" alt="MIT License">
   </p>
   <p>
@@ -97,6 +100,7 @@
     <strong>Supply-Chain Security:</strong>
     <a href="https://vulpi-apps.github.io/docs/security/">Security Posture</a> ·
     <a href="https://securityscorecards.dev/viewer/?uri=github.com/vulpi-apps/vulpi">OpenSSF Scorecard (<code>vulpi</code>)</a> ·
+    <a href="https://www.bestpractices.dev/projects/18268">OpenSSF Best Practices (<code>vulpi</code>)</a> ·
     <a href="https://securityscorecards.dev/viewer/?uri=github.com/vulpi-apps/js">OpenSSF Scorecard (<code>js</code>)</a> ·
     <a href="../SECURITY.md">Security Policy</a>
   </p>
