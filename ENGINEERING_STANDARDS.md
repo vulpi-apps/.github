@@ -13,7 +13,7 @@
 | Root `v.mod` + root module layout | **ADOPT** | `vulpi` uses root `v.mod` (`name: 'vulpi'`, `version`, `license: 'MIT'`, `repo_url`). External V consumers pin `https://github.com/vulpi-apps/vulpi@v<tag>`. |
 | `v fmt -verify` + `audit_public_docs.py` (`missing_public_docs=0`) + `v check-md` | **ADOPT** | Enforces formatting, 100% public API documentation coverage, and compiling Markdown code blocks (` ```v ignore ` for illustrative snippets). |
 | Sequential `bin/test` + `Makefile` + zero `systemd-run` in CI | **ADOPT** | Prevents local OOM and keeps Linux `-prod -cflags -fno-lto` parity; never embed `systemd-run` or workstation paths in CI workflows or `bin/test`. |
-| `ci.yml` (`changes` + `CI Gate`) + `v-lint.yml` (`V Lint Gate`) + 40-char Action SHAs + pinned V SHA | **ADOPT** | Pin all GitHub Actions by exact 40-char commit SHA and pin `vlang/setup-v` to exact V `0.5.3` commit SHA `4446856e74ef128041009d756a0edbf8967a7130`. |
+| `ci.yml` (`changes` + `CI Gate`) + `v-lint.yml` (`V Lint Gate`) + 40-char Action SHAs + pinned V SHA | **ADOPT** | Pin all GitHub Actions by exact 40-char commit SHA and pin `vlang/setup-v` to exact V `0.5.3` commit SHA `d339825c9603448b2cbff630078ffc2b746d5269`. |
 | Cross-OS release smoke + `SHA256SUMS` + third-party `licenses/` bundle | **ADOPT** | Required for native `vulpi` CLI release tarballs and `@vulpi-apps/cli-*` platform packages. |
 | Deterministic benchmark pre-timing checks + honest `STATUS.md` | **ADOPT** | No fabricated competitor metrics; separate per-OS measurements; preserve raw sample runs. |
 | Astro 5 docs portal + `v doc` + link/browser WCAG 2.2 AA verification | **ADOPT** | Serves unified EN/ES docs and API reference on `https://vulpi-apps.github.io/`. |
@@ -64,7 +64,13 @@ Downstream repositories must never become dependencies of `vulpi-apps/vulpi`. In
 1. **Formatting:** `v -no-parallel fmt -verify` must pass on all tracked `.v` files. `.editorconfig` enforces UTF-8, LF, tabs for `*.{v,js,mjs,ts,css}`, 2 spaces for `*.{yml,yaml,json}`, and `max_line_length = 100` for `*.md`.
 2. **Public Documentation (`missing_public_docs = 0`):** Every `pub fn`, `pub struct`, `pub interface`, `pub enum`, `pub type`, and `pub const` outside `examples/**`, `benchmarks/**`, `**/*_test.v`, and `**/*.c.v` must have an immediate `//` doc comment directly above it.
 3. **Markdown Code Verification:** `v -no-parallel check-md -hide-warnings` must pass on tracked `*.md` files (illustrative non-runnable snippets must use ` ```v ignore `).
-4. **Testing & Runners:**
+4. **V `0.5.3` (`d339825c96`) Stdlib & Verification Standards:**
+   - **JSON Codecs (`x.json2`):** Use `json2.decode_standard` and `json2.encode_append` for strict IPC envelopes, plugin payloads, and manifest serialization instead of hand-rolled string concatenation.
+   - **Static Analysis (`v vet -u`):** Run `v vet -u` alongside `v fmt -verify` and `v check-md` to catch unused variables, dead imports, and unreachable bindings.
+   - **Secret Handling & Wiping:** Wrap API tokens, OAuth secrets, and sensitive credentials in `vlib/x/secret` so accidental logging redacts values, and wipe raw secret byte buffers with `crypto.subtle.secure_zero`.
+   - **Bounded Decompression:** Apply `compress.szip.untrusted_limits()` and bounded gzip/zlib limits whenever extracting untrusted archives or HTTP streams to prevent decompression bombs.
+   - **Formal & Property Verification:** Verify critical finite state machines (such as capability states and multi-window lifecycles) with `vlib/x/verify`, and run randomized property tests on parsers and security boundaries with `vlib/quick`.
+5. **Testing & Runners:**
    - Tests live in focused `*_test.v` files (`fn test_*` per failure mode). Never chain `or { return }` blocks that silently skip assertions.
    - `bin/test` supports `--prod`, `--stats`, `--skip-examples`, `--examples-only`, `--help`, executes module tests sequentially (`VJOBS=1`, `-no-parallel`) with `-cc gcc` on Linux/Windows (`-prod -cflags -fno-lto` on Linux) and `-cc clang` on macOS, and cleans temporary test binaries.
    - `Makefile` wraps `bin/test`, `audit_public_docs.py`, `v fmt -verify`, and `v check-md`.
@@ -86,7 +92,7 @@ Downstream repositories must never become dependencies of `vulpi-apps/vulpi`. In
 
 1. **Action & Toolchain Pinning:**
    - Pin all GitHub Actions to **exact 40-char commit SHAs** (e.g., `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7`).
-   - Pin `vlang/setup-v` to `39e85ebb450a46c4411a8c23f3fd241e354bdc62` with `version: 4446856e74ef128041009d756a0edbf8967a7130` (V 0.5.3).
+   - Pin `vlang/setup-v` to `39e85ebb450a46c4411a8c23f3fd241e354bdc62` with `version: d339825c9603448b2cbff630078ffc2b746d5269` (V 0.5.3).
 2. **Workflow Permissions & Concurrency:**
    - Workflow-level `permissions: contents: read`; `persist-credentials: false` on `actions/checkout`.
    - `concurrency` cancels superseded PR runs (`cancel-in-progress: ${{ github.event_name == 'pull_request' }}`) without cancelling `main` builds.
